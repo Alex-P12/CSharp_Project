@@ -1,2 +1,7 @@
-# CSharp_Project
-PTP (Practical Training Programming) project
+# CSharp_Project (C# Проект)
+Проект по учебному предмету УПП (Учебная Практика Программирования)
+Вариант 1
+
+Состав (расположение заданий):
+1. Общее задание - Person.cs | Program.cs;
+2. Персональное задание - Exam.cs | Student.cs | Program.cs;
