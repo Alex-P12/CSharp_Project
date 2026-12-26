@@ -6,10 +6,10 @@
         Bachelor,
         SecondEducation
     }
-    class Exam //Класс "Экзамен"
+    class Exam : IDateAndCopy//Класс "Экзамен"
     {
         //Конструкторы
-        public Exam() //Конструктор по умолчанию
+        public Exam() //Конструктор по умолчанию + инициализация
         {
             Name = "ААіП";
             Grade = 8;
@@ -40,7 +40,11 @@
         }
 
         //Методы
-        public override string ToString() //Перегруженый метод вывода объекта
+        public object DeepCopy() //Функция глубокого копирования
+        {
+            return new Exam(this.Name, this.Grade, this.Date);
+        }
+        public override string ToString() //Переопределённый метод вывода объекта
         {
             return "\nНазва: " + Name + "\nАдзнака: " + Grade + "\nДата: " + Date;
         }

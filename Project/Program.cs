@@ -1,4 +1,5 @@
-﻿using System.Text; //Главный файл проекта
+﻿using System.Collections; //Главный файл проекта
+using System.Text;
 
 namespace CSharpProject
 {
@@ -9,6 +10,13 @@ namespace CSharpProject
             //Подключение кодировки (для поддержки Белорусского языка)
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
+
+            //
+            //1 ЧАСТЬ
+            //
+            Console.WriteLine("//////////");
+            Console.WriteLine("*1 ЧАСТКА*");
+            Console.WriteLine("//////////\n");
 
             //
             //Задание 1
@@ -36,9 +44,9 @@ namespace CSharpProject
 
             student.Education = Education.Bachelor;
 
-            student.Group = 912;
+            student.Group = 310;
 
-            student.Exams = new Exam[]
+            student.Exams = new ArrayList()
             {
                 new Exam("Ахова працы", 8, new DateTime(2026, 01, 21, 08, 00, 00)),
             };
@@ -163,6 +171,131 @@ namespace CSharpProject
             Console.WriteLine("arr1[" + n * m + "] (аднамерны): " + FirstArr + " мс.");
             Console.WriteLine("arr2[" + n + "][" + m + "] (двухмерны): " + SecondArr + " мс.");
             Console.WriteLine($"arr3[{n}] [{++m}]/[{m - 2}] (ступеністы): " + ThirdArr + " мс.");
+
+            //
+            //2 ЧАСТЬ
+            //
+            Console.WriteLine("\n\n//////////");
+            Console.WriteLine("*2 ЧАСТКА*");
+            Console.WriteLine("//////////\n");
+
+            //
+            //Задание 1
+            //
+            Person person1 = new Person("Ганна", "Мінскі", new DateTime(2007, 12, 09, 04, 59, 42));
+            Person person2 = new Person("Ганна", "Мінскі", new DateTime(2007, 12, 09, 04, 59, 42));
+
+            Console.WriteLine("#1. person1:" + person1.ToString());
+            Console.WriteLine("\nperson2:" + person2.ToString());
+
+            Console.WriteLine($"\nperson1 == person2: {person1 == person2}");
+            Console.WriteLine($"person1 != person2: {person1 != person2}");
+            Console.WriteLine("person1.Equals(person2): " + person1.Equals(person2));
+            Console.WriteLine("ReferenceEquals(person1, person2): " + ReferenceEquals(person1, person2));
+            Console.WriteLine("\nperson1.GetHashCode(): " + person1.GetHashCode());
+            Console.WriteLine("person2.GetHashCode(): " + person2.GetHashCode());
+
+            //
+            //Задание 2
+            //
+            Student student1 = new Student(person1, Education.Specialist, 129);
+
+            student1.AddExams
+            (
+                new Exam("Ахова працы", 6, new DateTime(2026, 01, 24, 08, 00, 00)),
+                new Exam("Матэматыка", 2, new DateTime(2026, 07, 06, 08, 00, 00)),
+                new Exam("ААіП", 9, new DateTime(2026, 07, 07, 08, 00, 00))
+            );
+            student1.AddTests
+            (
+                new Test("Ахова працы", true),
+                new Test("Матэматыка", true),
+                new Test("ААіП", true),
+                new Test("КПЯП", false),
+                new Test("ВПП", false)
+            );
+
+            Console.WriteLine("\n\n#2. Інфармацыя пра студэнта:" + student1.ToString());
+
+            //
+            //Задание 3
+            //
+            Console.WriteLine("\n#3. Значэнне \"Person\" у \"Student student1\": " + student1.Data);
+
+            //
+            //Задание 4
+            //
+            Student copy1 = (Student)student1.DeepCopy();
+            
+            student1.Surname = "Майер";
+            student1.Education = Education.Bachelor;
+            student1.Group = 103;
+
+            Console.WriteLine("\n\n#4. student1: " + student1.ToShortString());
+            Console.WriteLine("\ncopy1: " + copy1.ToShortString());
+
+            //
+            //Задание 5
+            //
+            try
+            {
+                Console.WriteLine("\n\n#5. student1.Group = 912");
+                student1.Group = 912;
+            }
+            catch(ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
+            //
+            //Задание 6
+            //
+            Console.WriteLine("\n\n#6. Спіс ўсіх залікаў і экзаменаў:");
+
+            foreach (object j in student1.GetLists)
+            {
+                Console.WriteLine(j);
+            }
+
+            //
+            //Задание 7
+            //
+            Console.WriteLine("\n\n#7. Спіс ўсіх экзаменаў з адзнакай вышэй чым 3:");
+
+            foreach (object j in student1.GetExamGrade(3))
+            {
+                Console.WriteLine(j);
+            }
+
+            //
+            //Задание 8
+            //
+            Console.WriteLine("\n\n#8. Прадметы як са спісу залікаў, так і са спісу іспытаў:");
+
+            foreach (object j in student1)
+            {
+                Console.WriteLine(j);
+            }
+
+            //
+            //Задание 9
+            //
+            Console.WriteLine("\n\n#9. Усе здадзеныя залікі і іспыты:");
+
+            foreach (object j in student1.GetCompletePassExams)
+            {
+                Console.WriteLine(j);
+            }
+
+            //
+            //Задание 10
+            //
+            Console.WriteLine("\n\n#10. Залікі для якіх здадзены і іспыт:");
+
+            foreach (object j in student1.GetCompletePass)
+            {
+                Console.WriteLine(j);
+            }
         }
     }
 }
